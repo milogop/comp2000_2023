@@ -1,38 +1,55 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class Main extends JFrame{
+import java.awt.event.*;
+
+/* Draw a 20 by 20 grid on a 720x720 window. */
+/* Each cell in the grid should be 35 pixels high and wide */
+/* and the grid should be drawn 10 pixels off the top and left borders of the screen.*/
+
+public class Main extends JFrame{ // Main becomes a JFrame class (which lets you create a window)
+    
+    public boolean gridFilled = false;
+    public Grid canvas;
     public static void main(String[] args) throws Exception {
-        System.out.println("Red vs. Blue");
-        Main window = new Main();
+        Main window = new Main(); // Constructor for the Jframe window. Runs before main every time??
     }
 
-    class Canvas extends JPanel {
-        public Canvas() {
-            setPreferredSize(new Dimension(720, 720));
-        }
+    private Main() { // Grid creation
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // class method that lets me press x to close GUI.
+        canvas = new Grid(1000,this); // Instantiates the drawing area, with window size 750.
+        this.setContentPane(canvas); // Sets the 'content' of this jframe to be whatever is on the jpanel.
+        this.pack(); // (don't really need to understand - it relates to 'geometry management')
+        this.setVisible(true); // Makes the instantiated JFrame actually visible.        
+    }
 
-        @Override
-        public void paint (Graphics g) {
-            for (int x = 0; x < 20; x+=1) {
-                for (int y = 0; y < 20; y+=1) {
-                    g.setColor(Color.BLACK);
-                    g.drawRect(x*35+10,y*35+10,35,35);
-                    g.setColor(Color.GREEN);
-                    g.fillRect(x*35+10,y*35+10,35,35);
-                }
+    public void process() { // Substitute for 'main' - which only runs once grid has been painted/populated.
+        System.out.println("Called Main.java's Process function");
+        
+        System.out.println(canvas.contents); // Why aren't they initialised immediately?
+        System.out.println(canvas.contents.length); // Why aren't they initialised immediately?
+        for (int i = 0; i < canvas.contents.length; i++) {
+            if (canvas.contents[i] != null) {
+                canvas.contents[i].getID(); // testing the compartmentalising.
+            }
+            else {
+                System.out.println("Break");
+                break;
             }
         }
+
+        // ---- in this function you can reference every cell, as they are no longer null ------
+        
+        /*
+        while (true) {
+            canvas.repaint();
+        }
+        */
+
+
     }
 
-    private Main() {
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        Canvas canvas = new Canvas();
-        this.setContentPane(canvas); //Draws the canvas items to the screen "Window"
-        this.pack();
-        this.setVisible(true);
-    }
 
-    
 }
+
 
