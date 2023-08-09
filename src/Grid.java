@@ -28,6 +28,8 @@ public class Grid {
       }
     }
 
+    // Must constantly redraw actors, because grid is being redrawn as well.
+
     //if (stage == null) { // Run once with the first paint method; assumes there are at least 3 cells to assign actors.
       /*
       System.out.println(cells[0][0]);
