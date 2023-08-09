@@ -28,12 +28,18 @@ public class Grid {
       }
     }
 
-    if (stage == null) { // Run once with the first paint method; assumes there are at least 3 cells to assign actors.
+    //if (stage == null) { // Run once with the first paint method; assumes there are at least 3 cells to assign actors.
+      /*
+      System.out.println(cells[0][0]);
+      System.out.println(cells[0][1]);
+      System.out.println(cells[0][2]);
+      */
+
       stage = new Stage(this); // actor needs a type, a cell, and the grid graphics object.
       stage.addActor(1,cells[0][0],g);
       stage.addActor(2,cells[0][1],g);
       stage.addActor(3,cells[0][2],g);
-    }
+    //}
 
   }
 }

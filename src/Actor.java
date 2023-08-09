@@ -14,19 +14,21 @@ public class Actor {
         if (type == 1) {
             DogTypeActive = new Dog(g);
             activeSub = 1;
-            System.out.println("Created dog");
+            // System.out.println("Created dog");
         }
         if (type == 2) {
             CatTypeActive = new Cat(g);
             activeSub = 2;
-             System.out.println("Created cat");
+            // System.out.println("Created cat");
         }
         if (type == 3) {
             BirdTypeActive = new Bird(g);
             activeSub = 3;
-             System.out.println("Created bird");
+            // System.out.println("Created bird");
         }
+        // System.out.println("Created at cell "+(place));
         gridLoc = place;
+        // System.out.println("Created at cell "+(gridLoc));
     }
 
 
@@ -42,11 +44,14 @@ class Dog {
     }
     
     public void paint(Graphics g, Cell c) {
-        
+        if (c == null) { // I cannot explain this lmao.
+            return;
+        }
+
+        g.setColor(Color.RED);
+        g.fillRect(c.x, c.y, c.size, c.size);
         g.setColor(Color.WHITE);
-        //g.fillRect(x, y, size, size);
-        g.setColor(Color.BLACK);
-        //g.drawRect(x, y, size, size);
+        g.drawRect(c.x, c.y, c.size, c.size);
         
     }
 }
@@ -57,9 +62,18 @@ class Cat {
         paint(g, Actor.gridLoc);
     }
 
+     
     public void paint(Graphics g, Cell c) {
-    }
+        if (c == null) {
+            return;
+        }
 
+        g.setColor(Color.BLUE);
+        g.fillRect(c.x, c.y, c.size, c.size);
+        g.setColor(Color.WHITE);
+        g.drawRect(c.x, c.y, c.size, c.size);
+        
+    }
 }
 
 class Bird {
@@ -68,7 +82,17 @@ class Bird {
         paint(g, Actor.gridLoc);
     }
 
+      
     public void paint(Graphics g, Cell c) {
+        if (c == null) {
+            return;
+        }
+
+        g.setColor(Color.GREEN);
+        g.fillRect(c.x, c.y, c.size, c.size);
+        g.setColor(Color.WHITE);
+        g.drawRect(c.x, c.y, c.size, c.size);
+        
     }
 
 }
