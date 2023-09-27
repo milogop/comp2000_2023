@@ -14,7 +14,7 @@ public class Grid {
   public Grid() {
     for(int i=0; i<cells.length; i++) {
       for(int j=0; j<cells[i].length; j++) {
-        cells[i][j] = new Cell(colToLabel(i), j, 10+Cell.size*i, 10+Cell.size*j);
+        cells[i][j] = new Cell(colToLabel(i), j, 10+Cell.size*i, 10+Cell.size*j); // loop allowed (for building array)
       }
     }
   }
@@ -44,15 +44,29 @@ public class Grid {
   }
 
   public Optional<Cell> cellAtPoint(Point p) {
-    for(int i=0; i < cells.length; i++) {
+
+    /* 
+    for(int i=0; i < cells.length; i++) {  // Fix #1.
       for(int j=0; j < cells[i].length; j++) {
         if(cells[i][j].contains(p)) {
           return Optional.of(cells[i][j]);
         }
       }
     }
+    */
+    // -------------------------------------------------------------
+    GridIterator itr = new GridIterator(cells);
+    while (itr.has_next()) {
+      Cell temp = itr.next();
+      if (temp.contains(p)) {
+        return Optional.of(temp);
+      }
+    }
+   // -------------------------------------------------------------
+
     return Optional.empty();
   }
+  
 
   /**
    * Takes a cell consumer (i.e. a function that has a single `Cell` argument and
@@ -60,11 +74,23 @@ public class Grid {
    * @param func The `Cell` to `void` function to apply at each spot.
    */
   public void doToEachCell(Consumer<Cell> func) {
-    for(int i=0; i < cells.length; i++) {
+    /*
+    for(int i=0; i < cells.length; i++) { // Fix #2.
       for(int j=0; j < cells[i].length; j++) {
         func.accept(cells[i][j]);
       }
     }
+    */
+    // -------------------------------------------------------------
+    GridIterator itr = new GridIterator(cells);
+    while (itr.has_next()) {
+      Cell temp = itr.next();
+      func.accept(temp);
+    }
+    // -------------------------------------------------------------
+
+
+
   }
 
   public List<Cell> getRadius(Cell from, int size) {
@@ -81,7 +107,7 @@ public class Grid {
     for(Cell c: inRadius.toArray(new Cell[0])) {
         inRadius.addAll(getRadius(c, size - 1));
     }
-    return new ArrayList<Cell>(inRadius);
+    return new ArrayList<Cell>(inRadius); 
   }
 
   public void paintOverlay(Graphics g, List<Cell> cells, Color color) {
