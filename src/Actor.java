@@ -37,6 +37,9 @@ public abstract class Actor {
   }
 
   public void setLocation(Cell inLoc) {
+
+    System.out.println("SetLocation is called");
+
     loc = inLoc;
     if(loc.row % 2 == 0) {
       strat = new RandomMove();

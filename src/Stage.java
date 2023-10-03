@@ -22,9 +22,21 @@ public class Stage {
     currentState = State.ChoosingActor;
   }
 
-  public void paint(Graphics g, Point mouseLoc) {
+  public void paint(Graphics g, Point mouseLoc) { // i need to call this using Animation Beat.
+    
+    System.out.println("Staet = "+currentState);
+    
     // do we have AI moves to make?
-    if(currentState == State.BotMoving) {
+
+    AnimationBeat test = AnimationBeat.get_instance();
+
+    if (test.inPhase() == 'c' && test.enteredC == false) {
+      System.out.println("C");
+
+      test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
+      test.enteredB = false;
+      test.enteredC = true;
+
       for(Actor a: actors) {
         if(!a.isHuman()) {
           List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
@@ -32,11 +44,62 @@ public class Stage {
           a.setLocation(nextLoc);
         }
       }
+    }
+
+    if (test.inPhase() == 'b' && test.enteredB == false) {
+      System.out.println("B");
+
+      test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
+      test.enteredB = true;
+      test.enteredC = false;
+
+      for(Actor a: actors) {
+        if(!a.isHuman()) {
+          List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
+          Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
+          a.setLocation(nextLoc);
+        }
+      }
+    }
+
+    
+    if (test.inPhase() == 'a' && test.enteredA == false) {
+      System.out.println("A");
+
+      test.enteredA = true; // - must set the flag for A until next phase A is returned in AnimationBeat.
+      test.enteredB = false;
+      test.enteredC = false;
+
+      for(Actor a: actors) {
+        if(!a.isHuman()) {
+          List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
+          Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
+          a.setLocation(nextLoc);
+        }
+      }
+    }
+    
+
+    /*
+    if(currentState == State.BotMoving) {
+      System.out.println("Stage Paint");
+      for(Actor a: actors) {
+        if(!a.isHuman()) {
+          List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
+          Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
+          a.setLocation(nextLoc);
+        }
+      }
+      */
+      //System.out.println("Skip turn set to 1 for 'choosingActor' state set after botmove?");
+      /*
       currentState = State.ChoosingActor;
       for(Actor a: actors) {
         a.turns = 1;
       }
     }
+      */
+    
     grid.paint(g, mouseLoc);
     grid.paintOverlay(g, cellOverlay, new Color(0f, 0f, 1f, 0.5f));
     for(Actor a: actors) {

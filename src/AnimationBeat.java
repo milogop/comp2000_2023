@@ -3,12 +3,26 @@ public class AnimationBeat {
     private long a; // length of phase a
     private long b; // length of phase b
     private long c; // length of phase c
+
+    public boolean enteredA = false;
+    public boolean enteredB = false;
+    public boolean enteredC = true;
+
+    private static AnimationBeat uniqueInstance;
    
-    public AnimationBeat() {
+    private AnimationBeat() {
         started = System.currentTimeMillis();
         this.a = 5000;
         this.b = 500;
         this.c = 500;
+    }
+
+    public static AnimationBeat get_instance() {
+        if (uniqueInstance == null) {
+            uniqueInstance = new AnimationBeat();
+            System.out.println("Created animationBeat");
+        }
+        return uniqueInstance;
     }
 
     // returns which phase the animation is currently in

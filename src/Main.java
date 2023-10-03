@@ -47,7 +47,7 @@ public class Main extends JFrame {
 
     private Main() {
       this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-      Canvas canvas = new Canvas();
+      Canvas canvas = new  Canvas();
       this.setContentPane(canvas);
       this.pack();
       this.setVisible(true);
@@ -56,6 +56,7 @@ public class Main extends JFrame {
     public void run() {
       while(true) {
         Instant startTime = Instant.now();
+
         repaint();
         Instant endTime = Instant.now();
         long howLong = Duration.between(startTime, endTime).toMillis();
