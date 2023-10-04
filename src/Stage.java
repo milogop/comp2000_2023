@@ -30,37 +30,9 @@ public class Stage {
 
     AnimationBeat test = AnimationBeat.get_instance();
 
-    if (test.inPhase() == 'c' && test.enteredC == false) {
-      System.out.println("C");
+    
 
-      test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
-      test.enteredB = false;
-      test.enteredC = true;
-
-      for(Actor a: actors) {
-        if(!a.isHuman()) {
-          List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
-          Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
-          a.setLocation(nextLoc);
-        }
-      }
-    }
-
-    if (test.inPhase() == 'b' && test.enteredB == false) {
-      System.out.println("B");
-
-      test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
-      test.enteredB = true;
-      test.enteredC = false;
-
-      for(Actor a: actors) {
-        if(!a.isHuman()) {
-          List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
-          Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
-          a.setLocation(nextLoc);
-        }
-      }
-    }
+    
 
     
     if (test.inPhase() == 'a' && test.enteredA == false) {
@@ -77,6 +49,51 @@ public class Stage {
           a.setLocation(nextLoc);
         }
       }
+    }
+    else {
+
+      if (test.inPhase() == 'b' && test.enteredB == false) {
+        System.out.println("B");
+
+        test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
+        test.enteredB = true;
+        test.enteredC = false;
+
+        for(Actor a: actors) {
+          if(!a.isHuman()) {
+            List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
+            Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
+            a.setLocation(nextLoc);
+          }
+        }
+      }
+      else {
+
+        if (test.inPhase() == 'c' && test.enteredC == false) {
+          System.out.println("C");
+
+          test.enteredA = false; // - must set the flag for A until next phase A is returned in AnimationBeat.
+          test.enteredB = false;
+          test.enteredC = true;
+
+          for(Actor a: actors) {
+            if(!a.isHuman()) {
+              List<Cell> possibleLocs = getClearRadius(a.loc, a.moves);
+              Cell nextLoc = a.strat.chooseNextLoc(possibleLocs);
+              a.setLocation(nextLoc);
+            }
+          }
+        }
+
+
+
+
+
+      }
+
+
+
+
     }
     
 
@@ -142,7 +159,7 @@ public class Stage {
     }    
     yLoc = yLoc + 3*blockVT;
     Motif torch = new Motif("assets/torch.png");
-    Float phase = 0.5f;
+    Float phase =  AnimationBeat.get_instance().phaseCompletion() / 100.0f; // 0.5f;
     torch.draw(g, labelIndent, yLoc, Color.getHSBColor(phase, 0.5f, 1.0f));
   }
 

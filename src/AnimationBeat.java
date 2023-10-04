@@ -4,9 +4,9 @@ public class AnimationBeat {
     private long b; // length of phase b
     private long c; // length of phase c
 
-    public boolean enteredA = false;
+    public boolean enteredA = true; // must start with A to ensure correct ordering. *Due to c-b-a  availability
     public boolean enteredB = false;
-    public boolean enteredC = true;
+    public boolean enteredC = false;
 
     private static AnimationBeat uniqueInstance;
    
